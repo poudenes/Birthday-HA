@@ -131,7 +131,7 @@ async def _async_import_yaml(hass: HomeAssistant, conf: Any) -> None:
         )
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: BirthdaysConfigEntry) -> None:
+async def async_setup_entry(hass: HomeAssistant, entry: BirthdaysConfigEntry) -> bool:
     """Set up Birthdays from a config entry."""
     coordinator = BirthdaysCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
@@ -149,6 +149,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BirthdaysConfigEntry) ->
     # Reload when options change or birthdays (subentries) are added,
     # edited or removed.
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
+    return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: BirthdaysConfigEntry) -> bool:

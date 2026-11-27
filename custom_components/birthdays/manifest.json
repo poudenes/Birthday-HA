@@ -1,0 +1,14 @@
+{
+  "domain": "birthdays",
+  "name": "Birthdays",
+  "categories": ["productivity_information.calendars_todos"],
+  "codeowners": ["@poudenes"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/poudenes/Birthday-HA",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/poudenes/Birthday-HA/issues",
+  "requirements": [],
+  "version": "2.0.0"
+}

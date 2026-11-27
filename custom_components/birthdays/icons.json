@@ -1,0 +1,28 @@
+{
+  "entity": {
+    "sensor": {
+      "days_until": {
+        "default": "mdi:cake-variant"
+      },
+      "age": {
+        "default": "mdi:account-clock"
+      },
+      "next_birthday": {
+        "default": "mdi:calendar-star"
+      }
+    },
+    "binary_sensor": {
+      "birthday_today": {
+        "default": "mdi:cake",
+        "state": {
+          "on": "mdi:party-popper"
+        }
+      }
+    },
+    "calendar": {
+      "birthdays": {
+        "default": "mdi:calendar-heart"
+      }
+    }
+  }
+}

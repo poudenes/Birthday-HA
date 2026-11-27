@@ -1,0 +1,125 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Create a birthday list",
+        "description": "A birthday list groups birthdays and gets its own calendar. After creating it, use **Add birthday** to add people.",
+        "data": {
+          "name": "Name"
+        },
+        "data_description": {
+          "name": "The name of the list, for example Family or Friends."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Please enter a name."
+    },
+    "abort": {
+      "already_configured": "A birthday list with this name already exists."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Global attributes",
+        "description": "Attributes added to every birthday in this list. Values may be templates; use `this` to access the birthday, for example `this.age`. Attributes set on a birthday override these.",
+        "data": {
+          "attributes": "Attributes"
+        },
+        "data_description": {
+          "attributes": "A list of names and values, for example `group: family`."
+        }
+      }
+    },
+    "error": {
+      "invalid_attributes": "Attributes must be a flat list of names and simple values (text, numbers or true/false)."
+    }
+  },
+  "config_subentries": {
+    "birthday": {
+      "initiate_flow": {
+        "user": "Add birthday"
+      },
+      "entry_type": "Birthday",
+      "step": {
+        "user": {
+          "title": "Add a birthday",
+          "data": {
+            "name": "Name",
+            "date_of_birth": "Date of birth",
+            "icon": "Icon",
+            "attributes": "Attributes"
+          },
+          "data_description": {
+            "name": "The name of the person. It is also used as the device name.",
+            "date_of_birth": "The date the person was born. Birthdays on 29 February are celebrated on 28 February in non-leap years.",
+            "icon": "Optional icon for the main sensor.",
+            "attributes": "Optional extra attributes, for example `occupation: Agent`. Values may be templates that use `this`."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit birthday",
+          "data": {
+            "name": "Name",
+            "date_of_birth": "Date of birth",
+            "icon": "Icon",
+            "attributes": "Attributes"
+          },
+          "data_description": {
+            "name": "The name of the person. It is also used as the device name.",
+            "date_of_birth": "The date the person was born. Birthdays on 29 February are celebrated on 28 February in non-leap years.",
+            "icon": "Optional icon for the main sensor.",
+            "attributes": "Optional extra attributes, for example `occupation: Agent`. Values may be templates that use `this`."
+          }
+        }
+      },
+      "error": {
+        "invalid_name": "Please enter a name.",
+        "invalid_date": "Please enter a valid date.",
+        "date_in_future": "The date of birth cannot be in the future.",
+        "invalid_attributes": "Attributes must be a flat list of names and simple values (text, numbers or true/false)."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "days_until": {
+        "name": "Days until birthday",
+        "unit_of_measurement": "days"
+      },
+      "age": {
+        "name": "Age",
+        "unit_of_measurement": "years"
+      },
+      "next_birthday": {
+        "name": "Next birthday"
+      }
+    },
+    "binary_sensor": {
+      "birthday_today": {
+        "name": "Birthday today",
+        "state_attributes": {
+          "age": {
+            "name": "Age"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "birthdays": {
+        "name": "Birthdays"
+      }
+    }
+  },
+  "issues": {
+    "deprecated_yaml": {
+      "title": "The Birthdays YAML configuration is deprecated",
+      "description": "Your Birthdays YAML configuration has been imported into the UI as the birthday list \"{title}\".\n\nRemove the `birthdays:` section from your `configuration.yaml` and restart Home Assistant to fix this issue. From now on, add and edit birthdays under **Settings > Devices & services > Birthdays**."
+    },
+    "import_failed": {
+      "title": "The Birthdays YAML configuration could not be imported",
+      "description": "Importing your Birthdays YAML configuration failed. Check the logs for details, then add your birthdays in the UI under **Settings > Devices & services > Birthdays** and remove the `birthdays:` section from your `configuration.yaml`."
+    }
+  }
+}

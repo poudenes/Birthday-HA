@@ -1,0 +1,125 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verjaardagslijst aanmaken",
+        "description": "Een verjaardagslijst groepeert verjaardagen en krijgt een eigen kalender. Gebruik daarna **Verjaardag toevoegen** om personen toe te voegen.",
+        "data": {
+          "name": "Naam"
+        },
+        "data_description": {
+          "name": "De naam van de lijst, bijvoorbeeld Familie of Vrienden."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Vul een naam in."
+    },
+    "abort": {
+      "already_configured": "Er bestaat al een verjaardagslijst met deze naam."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Algemene attributen",
+        "description": "Attributen die aan elke verjaardag in deze lijst worden toegevoegd. Waarden mogen templates zijn; gebruik `this` voor de verjaardag, bijvoorbeeld `this.age`. Attributen van een verjaardag zelf gaan voor.",
+        "data": {
+          "attributes": "Attributen"
+        },
+        "data_description": {
+          "attributes": "Een lijst met namen en waarden, bijvoorbeeld `groep: familie`."
+        }
+      }
+    },
+    "error": {
+      "invalid_attributes": "Attributen moeten een platte lijst zijn met namen en eenvoudige waarden (tekst, getallen of true/false)."
+    }
+  },
+  "config_subentries": {
+    "birthday": {
+      "initiate_flow": {
+        "user": "Verjaardag toevoegen"
+      },
+      "entry_type": "Verjaardag",
+      "step": {
+        "user": {
+          "title": "Verjaardag toevoegen",
+          "data": {
+            "name": "Naam",
+            "date_of_birth": "Geboortedatum",
+            "icon": "Icoon",
+            "attributes": "Attributen"
+          },
+          "data_description": {
+            "name": "De naam van de persoon. Deze wordt ook als apparaatnaam gebruikt.",
+            "date_of_birth": "De geboortedatum. Wie op 29 februari jarig is, viert dit in niet-schrikkeljaren op 28 februari.",
+            "icon": "Optioneel icoon voor de hoofdsensor.",
+            "attributes": "Optionele extra attributen, bijvoorbeeld `beroep: Agent`. Waarden mogen templates zijn die `this` gebruiken."
+          }
+        },
+        "reconfigure": {
+          "title": "Verjaardag bewerken",
+          "data": {
+            "name": "Naam",
+            "date_of_birth": "Geboortedatum",
+            "icon": "Icoon",
+            "attributes": "Attributen"
+          },
+          "data_description": {
+            "name": "De naam van de persoon. Deze wordt ook als apparaatnaam gebruikt.",
+            "date_of_birth": "De geboortedatum. Wie op 29 februari jarig is, viert dit in niet-schrikkeljaren op 28 februari.",
+            "icon": "Optioneel icoon voor de hoofdsensor.",
+            "attributes": "Optionele extra attributen, bijvoorbeeld `beroep: Agent`. Waarden mogen templates zijn die `this` gebruiken."
+          }
+        }
+      },
+      "error": {
+        "invalid_name": "Vul een naam in.",
+        "invalid_date": "Vul een geldige datum in.",
+        "date_in_future": "De geboortedatum kan niet in de toekomst liggen.",
+        "invalid_attributes": "Attributen moeten een platte lijst zijn met namen en eenvoudige waarden (tekst, getallen of true/false)."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "days_until": {
+        "name": "Dagen tot verjaardag",
+        "unit_of_measurement": "dagen"
+      },
+      "age": {
+        "name": "Leeftijd",
+        "unit_of_measurement": "jaar"
+      },
+      "next_birthday": {
+        "name": "Volgende verjaardag"
+      }
+    },
+    "binary_sensor": {
+      "birthday_today": {
+        "name": "Vandaag jarig",
+        "state_attributes": {
+          "age": {
+            "name": "Leeftijd"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "birthdays": {
+        "name": "Verjaardagen"
+      }
+    }
+  },
+  "issues": {
+    "deprecated_yaml": {
+      "title": "De YAML-configuratie van Birthdays is verouderd",
+      "description": "Je YAML-configuratie van Birthdays is in de UI geïmporteerd als verjaardagslijst \"{title}\".\n\nVerwijder het onderdeel `birthdays:` uit je `configuration.yaml` en start Home Assistant opnieuw om dit op te lossen. Voeg verjaardagen voortaan toe onder **Instellingen > Apparaten & diensten > Birthdays**."
+    },
+    "import_failed": {
+      "title": "De YAML-configuratie van Birthdays kon niet worden geïmporteerd",
+      "description": "Het importeren van je YAML-configuratie van Birthdays is mislukt. Bekijk de logboeken, voeg je verjaardagen toe in de UI onder **Instellingen > Apparaten & diensten > Birthdays** en verwijder het onderdeel `birthdays:` uit je `configuration.yaml`."
+    }
+  }
+}

@@ -64,8 +64,8 @@ From Home Assistant 2026.11, HACS is built in as the **Marketplace**.
 2. Search for **Birthdays** and give your list a name, for example `Family` or `Friends`.
 3. Open the integration and select **Add birthday**. Enter:
    - **Name**: the person's name. This is also the device name.
-   - **Date of birth**.
-   - **Icon** (optional): an icon for the main sensor, for example `mdi:music`.
+   - **Date of birth**: type it, for example `22-09-1921` (day-month-year) or `1921-09-22`. `/` and `.` also work as separators.
+   - **Icon** (optional): an icon for the main sensor. The default is a balloon (`mdi:balloon`).
    - **Attributes** (optional): extra attributes (see below).
 4. Repeat step 3 for everyone you want to track.
 

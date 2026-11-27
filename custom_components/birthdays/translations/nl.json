@@ -53,8 +53,8 @@
           },
           "data_description": {
             "name": "De naam van de persoon. Deze wordt ook als apparaatnaam gebruikt.",
-            "date_of_birth": "De geboortedatum. Wie op 29 februari jarig is, viert dit in niet-schrikkeljaren op 28 februari.",
-            "icon": "Optioneel icoon voor de hoofdsensor.",
+            "date_of_birth": "Typ de datum, bijvoorbeeld 22-09-1921 (dag-maand-jaar) of 1921-09-22. Wie op 29 februari jarig is, viert dit in niet-schrikkeljaren op 28 februari.",
+            "icon": "Icoon voor de hoofdsensor. Standaard: een ballon (mdi:balloon).",
             "attributes": "Optionele extra attributen, bijvoorbeeld `beroep: Agent`. Waarden mogen templates zijn die `this` gebruiken."
           }
         },
@@ -68,8 +68,8 @@
           },
           "data_description": {
             "name": "De naam van de persoon. Deze wordt ook als apparaatnaam gebruikt.",
-            "date_of_birth": "De geboortedatum. Wie op 29 februari jarig is, viert dit in niet-schrikkeljaren op 28 februari.",
-            "icon": "Optioneel icoon voor de hoofdsensor.",
+            "date_of_birth": "Typ de datum, bijvoorbeeld 22-09-1921 (dag-maand-jaar) of 1921-09-22. Wie op 29 februari jarig is, viert dit in niet-schrikkeljaren op 28 februari.",
+            "icon": "Icoon voor de hoofdsensor. Standaard: een ballon (mdi:balloon).",
             "attributes": "Optionele extra attributen, bijvoorbeeld `beroep: Agent`. Waarden mogen templates zijn die `this` gebruiken."
           }
         }

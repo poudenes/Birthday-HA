@@ -4,7 +4,28 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date
+import re
 from typing import Any
+
+_YEAR_FIRST = re.compile(r"^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$")
+_DAY_FIRST = re.compile(r"^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$")
+
+
+def parse_date(value: str) -> date:
+    """Parse a typed date of birth.
+
+    Accepts year-first (1921-09-22, 1921/09/22) and day-first
+    (22-09-1921, 22/09/1921, 22.09.1921) notations.
+    Raises ValueError for anything else.
+    """
+    text = value.strip()
+    if match := _YEAR_FIRST.match(text):
+        year, month, day = match.groups()
+    elif match := _DAY_FIRST.match(text):
+        day, month, year = match.groups()
+    else:
+        raise ValueError(f"Invalid date: {value}")
+    return date(int(year), int(month), int(day))
 
 
 def birthday_in_year(date_of_birth: date, year: int) -> date:

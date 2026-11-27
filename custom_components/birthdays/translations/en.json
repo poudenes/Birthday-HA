@@ -53,8 +53,8 @@
           },
           "data_description": {
             "name": "The name of the person. It is also used as the device name.",
-            "date_of_birth": "The date the person was born. Birthdays on 29 February are celebrated on 28 February in non-leap years.",
-            "icon": "Optional icon for the main sensor.",
+            "date_of_birth": "Type the date, for example 22-09-1921 (day-month-year) or 1921-09-22. Birthdays on 29 February are celebrated on 28 February in non-leap years.",
+            "icon": "Icon for the main sensor. Default: a balloon (mdi:balloon).",
             "attributes": "Optional extra attributes, for example `occupation: Agent`. Values may be templates that use `this`."
           }
         },
@@ -68,8 +68,8 @@
           },
           "data_description": {
             "name": "The name of the person. It is also used as the device name.",
-            "date_of_birth": "The date the person was born. Birthdays on 29 February are celebrated on 28 February in non-leap years.",
-            "icon": "Optional icon for the main sensor.",
+            "date_of_birth": "Type the date, for example 22-09-1921 (day-month-year) or 1921-09-22. Birthdays on 29 February are celebrated on 28 February in non-leap years.",
+            "icon": "Icon for the main sensor. Default: a balloon (mdi:balloon).",
             "attributes": "Optional extra attributes, for example `occupation: Agent`. Values may be templates that use `this`."
           }
         }

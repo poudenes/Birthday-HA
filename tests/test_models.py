@@ -9,7 +9,33 @@ from custom_components.birthdays.models import (
     age_on,
     birthday_in_year,
     next_birthday,
+    parse_date,
 )
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "1921-09-22",
+        "1921/9/22",
+        "22-09-1921",
+        "22/09/1921",
+        "22.9.1921",
+        " 22-09-1921 ",
+    ],
+)
+def test_parse_date(text: str) -> None:
+    """Typed dates are accepted in common notations."""
+    assert parse_date(text) == date(1921, 9, 22)
+
+
+@pytest.mark.parametrize(
+    "text", ["", "22-09-21", "1921-13-01", "31-02-1921", "yesterday"]
+)
+def test_parse_date_invalid(text: str) -> None:
+    """Invalid dates are rejected."""
+    with pytest.raises(ValueError):
+        parse_date(text)
 
 
 @pytest.mark.parametrize(

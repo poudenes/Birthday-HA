@@ -2,7 +2,7 @@
   "entity": {
     "sensor": {
       "days_until": {
-        "default": "mdi:cake-variant"
+        "default": "mdi:balloon"
       },
       "age": {
         "default": "mdi:account-clock"

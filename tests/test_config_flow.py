@@ -58,6 +58,9 @@ async def test_add_and_reconfigure_birthday(hass: HomeAssistant) -> None:
     )
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "user"
+    # The balloon icon is suggested for new birthdays.
+    icon_key = next(k for k in result["data_schema"].schema if k == CONF_ICON)
+    assert icon_key.description == {"suggested_value": "mdi:balloon"}
 
     # Invalid input shows errors.
     result = await hass.config_entries.subentries.async_configure(
@@ -74,7 +77,7 @@ async def test_add_and_reconfigure_birthday(hass: HomeAssistant) -> None:
         result["flow_id"],
         {
             CONF_NAME: "Frodo Baggins",
-            CONF_DATE_OF_BIRTH: "1921-09-22",
+            CONF_DATE_OF_BIRTH: "22-09-1921",
             CONF_ICON: "mdi:ring",
             CONF_ATTRIBUTES: {"home": "Bag End"},
         },

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import date
 from typing import Any
 
 import voluptuous as vol
@@ -19,10 +18,11 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_ICON, CONF_NAME, CONF_UNIQUE_ID
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
-    DateSelector,
     IconSelector,
     ObjectSelector,
     TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
 )
 from homeassistant.util import dt as dt_util, slugify
 
@@ -35,11 +35,17 @@ from .const import (
     SUBENTRY_TYPE_BIRTHDAY,
     YAML_IMPORT_UNIQUE_ID,
 )
+from .models import parse_date
+
+DEFAULT_ICON = "mdi:balloon"
 
 BIRTHDAY_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_NAME): TextSelector(),
-        vol.Required(CONF_DATE_OF_BIRTH): DateSelector(),
+        # A typed date: much faster than a date picker for dates decades ago.
+        vol.Required(CONF_DATE_OF_BIRTH): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.TEXT)
+        ),
         vol.Optional(CONF_ICON): IconSelector(),
         vol.Optional(CONF_ATTRIBUTES): ObjectSelector(),
     }
@@ -78,7 +84,7 @@ def _validate_birthday(
     data[CONF_NAME] = name
 
     try:
-        date_of_birth = date.fromisoformat(str(user_input[CONF_DATE_OF_BIRTH]))
+        date_of_birth = parse_date(str(user_input[CONF_DATE_OF_BIRTH]))
     except KeyError, ValueError:
         errors[CONF_DATE_OF_BIRTH] = "invalid_date"
     else:
@@ -219,7 +225,7 @@ class BirthdaySubentryFlow(ConfigSubentryFlow):
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(
-                BIRTHDAY_SCHEMA, user_input or {}
+                BIRTHDAY_SCHEMA, user_input or {CONF_ICON: DEFAULT_ICON}
             ),
             errors=errors,
         )
